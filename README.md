@@ -1,5 +1,7 @@
 # Quantum-Secure Adaptive UAV Communication Gateway — dataset and code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24592110.svg)](https://doi.org/10.5281/zenodo.24592110)
+
 Dataset, classifier code, ESP32 firmware and analysis scripts for the paper
 **"Quantum-Secure Adaptive UAV Communication Gateway Using ML and Post-Quantum Cryptography for Resource-Constrained UAVs"**
 (A. Srivastava, N. K. C D, S. R — School of Electronics Engineering (SENSE), Vellore Institute of Technology).
@@ -40,4 +42,4 @@ Put the `src/` and `analysis/` scripts next to the `data/` folder and run them w
 Code: MIT (see `LICENSE`). Dataset (`data/`): Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 ## Citation
-See `CITATION.cff`. Please cite the archived release (Zenodo DOI) and the paper.
+See `CITATION.cff`. Please cite the archived release, doi: [10.5281/zenodo.24592110](https://doi.org/10.5281/zenodo.24592110), and the paper.
