@@ -1,0 +1,59 @@
+{
+  "generated": "2026-10-28 10:31",
+  "model": "Random Forest (15 trees, depth 6)",
+  "feature_set": "all",
+  "feature_order": [
+    "packet_rate_hz",
+    "packet_size_bytes",
+    "latency_ms",
+    "packet_loss_pct",
+    "vehicle_speed_mps",
+    "altitude_m",
+    "altitude_change_mps",
+    "mode_switches_last_5s",
+    "auth_failure_flag",
+    "anomaly_score",
+    "packet_type",
+    "flight_mode",
+    "gps_status"
+  ],
+  "classes": [
+    "NORMAL",
+    "CONSTRAINED",
+    "SUSPICIOUS"
+  ],
+  "categories": {
+    "packet_type": [
+      "ATTITUDE",
+      "GLOBAL_POSITION_INT",
+      "HIGHRES_IMU",
+      "NONE"
+    ],
+    "flight_mode": [
+      "ALTCTL",
+      "LAND",
+      "LOITER",
+      "MANUAL",
+      "MISSION",
+      "OFFBOARD",
+      "POSCTL",
+      "RTL",
+      "TAKEOFF",
+      "UNKNOWN"
+    ],
+    "gps_status": [
+      "2D_FIX",
+      "3D_FIX",
+      "NO_FIX",
+      "NO_GPS",
+      "UNKNOWN"
+    ]
+  },
+  "train_rows": 3141,
+  "train_runs": 60,
+  "cv_accuracy_mean": 0.9735070569009062,
+  "cv_accuracy_std": 0.030983284991809943,
+  "cv_macro_f1_mean": 0.9729088045503345,
+  "cv_macro_f1_std": 0.03197873187208581,
+  "c_vs_python_check": "skipped (no g++ found on this PC - the check was already run when the code was written)"
+}

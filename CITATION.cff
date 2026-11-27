@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below."
+title: "Quantum-Secure Adaptive UAV Communication Gateway: MAVLink link-state dataset, classifier and ESP32 firmware"
+type: dataset
+authors:
+  - family-names: Srivastava
+    given-names: Abhipriya
+    affiliation: "School of Electronics Engineering (SENSE), Vellore Institute of Technology"
+  - family-names: "C D"
+    given-names: "Nethish Kumar"
+    affiliation: "School of Electronics Engineering (SENSE), Vellore Institute of Technology"
+  - family-names: R
+    given-names: Sujatha
+    affiliation: "School of Electronics Engineering (SENSE), Vellore Institute of Technology"
+version: "1.0.0"
+date-released: "2026-11-27"
+license: MIT
+keywords: [UAV, MAVLink, post-quantum cryptography, TinyML, ESP32, intrusion detection, PX4]

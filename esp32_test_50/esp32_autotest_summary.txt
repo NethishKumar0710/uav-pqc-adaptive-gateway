@@ -1,0 +1,11 @@
+ESP32 auto test - board reads the test data itself (no manual input)
+Date        : 2026-10-28, Arduino IDE 2.3.8, ESP32 Dev Module on COM5, 115200 baud
+Sketch      : esp32/uav_classifier_autotest
+              uav_model.h     - Random Forest (15 trees, depth 6)
+              uav_test_data.h - 50 readings, generated from esp32_test_50.csv by make_test_data_h.py
+Output      : one label per reading, nothing else (NORMAL / CONSTRAINED / SUSPICIOUS)
+Result      : 50 / 50 labels match expected_label in esp32_test_50.csv (100 %)
+              17 NORMAL, 17 CONSTRAINED, 16 SUSPICIOUS - no errors, no missing lines
+Re-run      : press EN/RST on the board with the Serial Monitor open.
+Note        : the readings come from the training recordings, so this proves the ESP32 runs the
+              model exactly; accuracy on unseen data is the cross-validated 97.4 % +- 3.1 %.

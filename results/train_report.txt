@@ -1,0 +1,65 @@
+UAV link-state classifier - training on recorded PX4 SITL data
+==============================================================
+Data files      : constrained_auto_20261027_135638.csv, constrained_auto_20261027_142026.csv, normal_auto_20261027_135638.csv, normal_auto_20261027_142026.csv, suspicious_auto_20261027_152330.csv
+Rows / runs     : 3141 rows, 60 runs (after trimming)
+Rows per class  : NORMAL 1060, CONSTRAINED 1056, SUSPICIOUS 1025
+Feature set     : all (13): packet_rate_hz, packet_size_bytes, latency_ms, packet_loss_pct, vehicle_speed_mps, altitude_m, altitude_change_mps, mode_switches_last_5s, auth_failure_flag, anomaly_score, packet_type, flight_mode, gps_status
+Not used        : cpu_load_pct, ram_usage_pct (in the VM they measure the simulator)
+Train / test    : 47 runs (2453 rows) / 13 unseen runs (688 rows)
+Test runs       : CONSTRAINED_20261027_135638_7, CONSTRAINED_20261027_135638_8, CONSTRAINED_20261027_142026_10, CONSTRAINED_20261027_142026_9, NORMAL_20261027_142026_1, NORMAL_20261027_142026_10, NORMAL_20261027_142026_7, NORMAL_20261027_142026_8, SUSPICIOUS_20261027_152330_14_flood, SUSPICIOUS_20261027_152330_17_mixed, SUSPICIOUS_20261027_152330_20_flood, SUSPICIOUS_20261027_152330_4_spoof, SUSPICIOUS_20261027_152330_9_mode
+
+=== Decision Tree (held-out runs) ===
+Accuracy 0.776   Macro F1 0.784
+              precision    recall  f1-score   support
+
+      NORMAL      0.591     1.000     0.743       212
+ CONSTRAINED      1.000     0.763     0.866       211
+  SUSPICIOUS      0.958     0.608     0.744       265
+
+    accuracy                          0.776       688
+   macro avg      0.850     0.790     0.784       688
+weighted avg      0.858     0.776     0.781       688
+
+Confusion matrix (rows = true, columns = predicted):
+             NORMAL  CONSTRAINED  SUSPICIOUS
+NORMAL          212            0           0
+CONSTRAINED      43          161           7
+SUSPICIOUS      104            0         161
+Attack recall by type: spoof 0.000 (53 rows), mode 1.000 (53 rows), flood 0.528 (106 rows), mixed 0.981 (53 rows)
+Top feature importances:
+latency_ms               0.512
+mode_switches_last_5s    0.288
+packet_size_bytes        0.199
+packet_loss_pct          0.001
+altitude_change_mps      0.000
+vehicle_speed_mps        0.000
+
+=== Random Forest (held-out runs) ===
+Accuracy 0.887   Macro F1 0.884
+              precision    recall  f1-score   support
+
+      NORMAL      0.777     1.000     0.874       212
+ CONSTRAINED      1.000     0.763     0.866       211
+  SUSPICIOUS      0.933     0.894     0.913       265
+
+    accuracy                          0.887       688
+   macro avg      0.903     0.886     0.884       688
+weighted avg      0.905     0.887     0.887       688
+
+Confusion matrix (rows = true, columns = predicted):
+             NORMAL  CONSTRAINED  SUSPICIOUS
+NORMAL          212            0           0
+CONSTRAINED      33          161          17
+SUSPICIOUS       28            0         237
+Attack recall by type: spoof 0.509 (53 rows), mode 1.000 (53 rows), flood 0.981 (106 rows), mixed 1.000 (53 rows)
+Top feature importances:
+latency_ms               0.309
+packet_loss_pct          0.218
+mode_switches_last_5s    0.217
+packet_size_bytes        0.100
+packet_rate_hz           0.083
+vehicle_speed_mps        0.036
+
+>>> Better on unseen runs: Random Forest (macro F1 0.884)
+Note: one split of 60 runs is noisy (13 test runs). For the mean +- std over 5 folds see eval_believable.py.
+Deploy it: py -3.13 export_to_esp32.py --model rf --features all

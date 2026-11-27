@@ -1,0 +1,17 @@
+ESP32 export report
+===================
+Generated        : 2026-10-28 10:31
+Model            : Random Forest (15 trees, depth 6)
+Feature set      : all (13 features)
+Feature order    : packet_rate_hz, packet_size_bytes, latency_ms, packet_loss_pct, vehicle_speed_mps, altitude_m, altitude_change_mps, mode_switches_last_5s, auth_failure_flag, anomaly_score, packet_type, flight_mode, gps_status
+Trained on       : 3141 rows, 60 runs (all recorded data)
+Expected accuracy: 0.974 +- 0.031  (5-fold, grouped by run)
+Expected macro F1: 0.973 +- 0.032
+Total leaves     : 269
+Header file      : esp32\uav_classifier\uav_model.h (47 KB of source)
+C vs Python      : skipped (no g++ found on this PC - the check was already run when the code was written)
+
+Category codes sent to the ESP32 as text (the sketch converts them):
+  packet_type: 0=ATTITUDE, 1=GLOBAL_POSITION_INT, 2=HIGHRES_IMU, 3=NONE
+  flight_mode: 0=ALTCTL, 1=LAND, 2=LOITER, 3=MANUAL, 4=MISSION, 5=OFFBOARD, 6=POSCTL, 7=RTL, 8=TAKEOFF, 9=UNKNOWN
+  gps_status: 0=2D_FIX, 1=3D_FIX, 2=NO_FIX, 3=NO_GPS, 4=UNKNOWN

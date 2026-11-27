@@ -1,0 +1,18 @@
+ESP32 on-device test - 50 readings (label-only sketch)
+Date        : 2026-10-28, Arduino IDE 2.3.8 Serial Monitor, COM5, 115200 baud
+Sketch      : esp32/uav_classifier_label_only (model: uav_model.h, Random Forest 15 trees, depth 6)
+Readings    : 50 (17 NORMAL, 17 CONSTRAINED, 16 SUSPICIOUS), from 50 different recorded runs
+Correct     : 50 / 50  (100 %)
+
+Confusion (rows = expected, columns = ESP32):
+esp32_label     CONSTRAINED  NORMAL  SUSPICIOUS
+expected_label                                 
+CONSTRAINED              17       0           0
+NORMAL                    0      17           0
+SUSPICIOUS                0       0          16
+
+Note: readings 31, 32, 48 and 49 had to be re-sent once because another window
+took keyboard focus while they were being typed (they never reached the board).
+Every reading that reached the ESP32 got the expected label.
+These rows come from the training recordings, so this proves the ESP32 runs the
+model exactly; the accuracy for unseen data is the cross-validated 97.4 % +- 3.1 %.
