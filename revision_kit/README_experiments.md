@@ -1,4 +1,17 @@
-# Experiments still needed for the revision
+# Experiments for the revision
+
+**Status (5 Dec 2026)**
+- Detection delay (comment N1): done. `analysis/detection_delay_check.py` reproduces the out-of-fold labels of the deployed
+  model (same confusion matrix as the paper) and measures the delay from the first second with visible injected traffic.
+  Result: median 0 s, max 2 s; per-run table in `results/revision/detection_delay_table.csv`.
+- Raspberry Pi crypto benchmark (comment 15): done with `pqc_benchmark_pi.py` (1,000 runs after warm-up, liboqs 0.16.0,
+  governor performance, 1.8 GHz, no throttling). Results in `results/revision/pqc_bench_summary.json`; these are the
+  values in Table XII. (`pi_benchmark.py` is an earlier draft and was not used.)
+- ESP32 inference time and round trip (comment 16): run `esp32_timing.py` on the Pi with the deployed sketch
+  `firmware/uav_classifier/uav_classifier.ino` (it already times `uav_predict()` with `micros()`).
+
+---
+
 
 Everything in the revised manuscript that is marked **[TO FILL: ...]** comes from the steps below.
 The analysis code that produced all other numbers is in `analysis/`: copy those `.py` files into `C:\uav_eval_v2` (they import your `export_to_esp32.py` and read `data\`) and run e.g. `py -3.13 final_model.py`. They also need `pip install lightgbm xgboost`.
