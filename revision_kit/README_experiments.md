@@ -9,6 +9,9 @@
   values in Table XII. (`pi_benchmark.py` is an earlier draft and was not used.)
 - ESP32 inference time and round trip (comment 16): run `esp32_timing.py` on the Pi with the deployed sketch
   `firmware/uav_classifier/uav_classifier.ino` (it already times `uav_predict()` with `micros()`).
+  Not yet run (no ESP32 available). Meanwhile `model_bench_pi.c` times the same plain-C model (`uav_model.h`)
+  on the Raspberry Pi gateway over all 3,141 windows and checks C = Python on every window; these are Pi timings,
+  not ESP32 timings.
 
 ---
 
