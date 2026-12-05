@@ -1,0 +1,10 @@
+Deployed Random Forest (uav_model.h, 15 trees) on this host - NOT an ESP32 timing
+Windows               : 3141, C label = Python label on 3141 (1.0000)
+Timed calls           : 314100 (100 passes, after one warm-up pass)
+uav_predict() per call: median 0.186 us | p95 0.333 | p99 0.407 | max 31.426 | mean 0.212 us
+Clock overhead        : median 0.055 us (included in the values above)
+
+Host: Raspberry Pi 4 Model B Rev 1.5 (hostname pii), gcc -O2, run 2026-12-05 (same session as pqc_bench_summary.json:
+governor performance, 1.8 GHz). Command: ./model_bench test_rows.csv 100
+Serial transfer to/from the ESP32 (computed, not measured): mean line 68.8 B + reply ~40 B at 115,200 baud 8N1
+= 9.4 ms per window (max line 82 B -> 10.6 ms).

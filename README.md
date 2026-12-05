@@ -33,7 +33,10 @@ The attack type is the last part of each SUSPICIOUS `run_id`. Attack start times
 - `analysis/` — revision analyses: comparison models, 10 repeated splits, bootstrap intervals, detection delay,
   leave-one-attack-type-out test, C-vs-Python check, post-quantum workload model. See `analysis/README_verification.txt`.
 - `results/` — reports and figures produced by the scripts.
-- `revision_kit/` — Raspberry Pi crypto benchmark, ESP32 timing test and netem scripts for the remaining experiments.
+- `revision_kit/` — Raspberry Pi crypto benchmark (`pqc_benchmark_pi.py`), ESP32 timing and round-trip test
+  (`esp32_timing.py`) and netem scripts; see `revision_kit/README_experiments.md`.
+- `results/revision/` — Raspberry Pi benchmark results (`pqc_bench_summary.json`) and per-run detection delay
+  (`detection_delay_table.csv`, from `analysis/detection_delay_check.py`).
 
 Put the `src/` and `analysis/` scripts next to the `data/` folder and run them with Python 3.11+
 (`pip install numpy pandas scikit-learn matplotlib lightgbm xgboost`).
